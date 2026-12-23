@@ -1,0 +1,17 @@
+[theme]
+base = "dark"
+primaryColor = "#f5ff8a"
+backgroundColor = "#04252b"
+secondaryBackgroundColor = "#07343c"
+textColor = "#ecf8f5"
+borderColor = "#2b6a73"
+linkColor = "#bdebff"
+baseRadius = "14px"
+font = "Onest:https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"
+headingFont = "Unbounded:https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&display=swap"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

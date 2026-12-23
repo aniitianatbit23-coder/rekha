@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rekha agent safety lines</title>
+<meta name="claude:search" content="A tool that maps a team of AI agents and their tools, shows how a stranger could trick them into leaking private data or making changes, and works out the smallest set of limits that stops it while the needed work keeps running. Dark petrol map with flowing coral and ice-blue lines. Also known as an agent permission checker, prompt injection blast radius or lethal trifecta analyser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 27c8 0 9-14 17-14s9 14 17 14" fill="none" stroke="var(--coral)" stroke-width="5"/><path d="M20 2v36" stroke="var(--line)" stroke-width="5"/></svg>Rekha</a>
+  <nav aria-label="Sections"><a href="#yours">Check your agents</a><a href="#guard">Get the guard</a><a href="#limits">What it can’t do</a></nav>
+</header>
+
+<main id="top">
+<section class="band stage">
+  <div class="examples" id="examples" role="group" aria-label="Example teams"></div>
+  <div class="head">
+    <div aria-live="polite"><h1 id="headline"></h1><p id="subline"></p></div>
+    <button class="big" id="draw" type="button"></button>
+  </div>
+  <div class="map" id="map"></div>
+</section>
+
+<section class="band how">
+  <div>
+    <h2 id="how-title">How a stranger gets in</h2>
+    <div class="picks" id="attacks" role="group" aria-label="Ways in"></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="row"><button class="btn" id="play" type="button">Play it on the map</button><button class="link" id="show-all" type="button" hidden>Show the whole map</button></div>
+  </div>
+  <div>
+    <h2>The line to draw</h2>
+    <p class="soft" id="fix-sum"></p>
+    <div id="fixes"></div>
+  </div>
+</section>
+
+<section class="band work">
+  <h2>Work that keeps running</h2>
+  <p class="soft">Rekha only suggests limits that leave this work possible. Untick a job if you can live without it, and the answer may get simpler.</p>
+  <div id="jobs"></div>
+</section>
+
+<section class="band yours" id="yours">
+  <div class="split"><h2>Check your own agents</h2><div class="row"><button class="btn" id="undo" type="button" disabled>Undo</button><button class="btn" id="blank" type="button">Start empty</button></div></div>
+  <p class="soft">Everything stays in this browser. Nothing is sent anywhere, and no AI account or key is needed.</p>
+  <details id="paste-box">
+    <summary>Paste a setup you already have</summary>
+    <p>Paste an <code>mcpServers</code> config, or the tool list that an MCP server returns. Tokens inside it are ignored and not saved.</p>
+    <label for="paste">Config or tool list (JSON)</label>
+    <textarea id="paste" rows="7" spellcheck="false" autocomplete="off" placeholder='{ "mcpServers": { "github": { "command": "…" } } }'></textarea>
+    <div class="row"><button class="btn solid" id="read" type="button">Read it</button><button class="link" id="sample" type="button">Fill in a sample</button></div>
+    <p class="note" id="paste-note" role="status"></p>
+  </details>
+  <div id="editor"></div>
+</section>
+
+<section class="band guard" id="guard">
+  <div>
+    <h2>Put the line in place</h2>
+    <p>The guard is one small file that sits between your agents and their tools. It has no libraries and calls no outside service. It stops anything that crosses the line, and asks a person when you said it should.</p>
+    <p class="note" id="replay" role="status"></p>
+    <div class="langs" role="group" aria-label="Language of the guard"><button type="button" data-lang="py">Python</button><button type="button" data-lang="js">JavaScript</button></div>
+    <div class="files" id="files"></div>
+    <p class="soft">Both guards read the same policy file and make the same decisions. The Python one was tested on Python 3.11 and 3.13, and on 3.13 also with three LangChain agents run by a stand-in model that obeys everything it reads. No real AI model or company has used it yet.</p>
+  </div>
+  <div>
+    <div class="split"><h3 id="code-title">How to use it</h3><button class="btn" id="copy" type="button">Copy</button></div>
+    <pre id="code" tabindex="0"></pre>
+  </div>
+</section>
+
+<section class="band limits" id="limits">
+  <h2>What it can and can’t promise</h2>
+  <div class="cols">
+    <div><h3>How it thinks</h3><p>Rekha never tries to spot a bad message. It assumes any agent that has read a stranger’s text will do whatever that text says, with every tool it has. Then it follows the private data and the instructions through every agent, hand-over and shared memory.</p><p>The answer is checked twice: once by following the paths, and once by playing out every order in which the agents could act.</p></div>
+    <div><h3>What it can’t do</h3><p>It is only as right as the map. If a tool can do more than you ticked, Rekha will not know.</p><p>It does not find bugs inside a tool, stolen passwords or a dishonest colleague. A fixed form still carries values a stranger picked. A person who approves without reading is no protection.</p></div>
+    <div><h3>How the first guess scored</h3><p>On <a href="https://github.com/corteus/trifecta-bench">trifecta-bench</a>, 13 setups built from 180 real tools, the first try flagged 6 of 7 dangerous setups for the right reason, with 1 false alarm in 6 safe ones. The best of the four checkers in that test got 2 for the right reason. After two fixes it scores 7 of 7 with none, but by then the answers were known.</p><p>Tool by tool it is weaker: it still misses about 3 in 10 tools that read strangers’ text. So check every tick.</p></div>
+    <div><h3>Why this matters now</h3><p>The UK’s cyber agency warns that this kind of trick <a href="https://cyberscoop.com/uk-warns-ai-prompt-injection-unfixable-security-flaw/">may never be fully fixed</a>. In one survey of 202 firms, <a href="https://securitybrief.news/story/survey-finds-ai-access-controls-lag-behind-confidence">65% had seen an agent act outside its scope</a>, and only 33% gave agents just the access they need.</p></div>
+  </div>
+</section>
+</main>
+<footer class="band"><b>Rekha</b><span>A rekha is a line. In the Ramayana, Lakshmana draws one that danger cannot cross.</span></footer>
+
+<script src="engine.js"></script>
+<script src="guess.js"></script>
+<script src="policy.js"></script>
+<script src="guard.js"></script>
+<script src="guard-py.js"></script>
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

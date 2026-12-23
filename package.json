@@ -1,0 +1,12 @@
+{
+  "name": "rekha",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Finds how a stranger could turn your AI agents against you, and the smallest set of limits that stops it.",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/engine.test.js test/guard.test.js",
+    "test:python": "python -m unittest discover -s test -p \"test_*.py\""
+  }
+}

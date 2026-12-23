@@ -1,0 +1,41 @@
+{
+  "agents": {
+    "reader": {
+      "read_email": {
+        "outside": true
+      }
+    },
+    "orders": {
+      "get_order": {
+        "private": true
+      },
+      "create_refund": {
+        "act": true
+      }
+    },
+    "writer": {
+      "send_email": {
+        "out": true
+      }
+    }
+  },
+  "links": {
+    "case": {
+      "from": "reader",
+      "to": "orders",
+      "form": {
+        "order": "code",
+        "reason": [
+          "late",
+          "damaged",
+          "wrong item",
+          "other"
+        ]
+      }
+    },
+    "draft": {
+      "from": "orders",
+      "to": "writer"
+    }
+  }
+}
